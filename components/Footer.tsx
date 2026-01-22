@@ -1,6 +1,6 @@
 import React from 'react';
 import { Facebook, Twitter, Instagram, Mail, Phone, MapPin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 const Footer: React.FC = () => {
   return (
@@ -24,10 +24,10 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-lg font-semibold text-white mb-6">Quick Links</h4>
             <ul className="space-y-3 text-sm">
-              <li><Link to="/about" className="hover:text-yellow-500 transition-colors">About Us</Link></li>
-              <li><Link to="/academics" className="hover:text-yellow-500 transition-colors">Academics</Link></li>
-              <li><Link to="/admissions" className="hover:text-yellow-500 transition-colors">Admissions</Link></li>
-              <li><Link to="/portal" className="hover:text-yellow-500 transition-colors">Student Portal</Link></li>
+              <li><Link href="/about" className="hover:text-yellow-500 transition-colors">About Us</Link></li>
+              <li><Link href="/academics" className="hover:text-yellow-500 transition-colors">Academics</Link></li>
+              <li><Link href="/admissions" className="hover:text-yellow-500 transition-colors">Admissions</Link></li>
+              <li><Link href="/portal" className="hover:text-yellow-500 transition-colors">Student Portal</Link></li>
             </ul>
           </div>
 

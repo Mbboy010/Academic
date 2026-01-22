@@ -1,10 +1,13 @@
+"use client";
+
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, GraduationCap } from 'lucide-react';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -16,14 +19,14 @@ const Navbar: React.FC = () => {
     { name: 'Contact', path: '/contact' },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => pathname === path;
 
   return (
     <nav className="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 group">
+          <Link href="/" className="flex items-center space-x-3 group">
             <div className="bg-yellow-500 p-2 rounded-lg group-hover:bg-yellow-400 transition-colors">
               <GraduationCap className="h-8 w-8 text-blue-900" />
             </div>
@@ -38,7 +41,7 @@ const Navbar: React.FC = () => {
             {navLinks.map((link) => (
               <Link
                 key={link.name}
-                to={link.path}
+                href={link.path}
                 className={`text-sm font-medium transition-colors duration-200 hover:text-yellow-400 ${
                   isActive(link.path) ? 'text-yellow-400 border-b-2 border-yellow-400' : 'text-blue-100'
                 }`}
@@ -47,7 +50,7 @@ const Navbar: React.FC = () => {
               </Link>
             ))}
             <Link
-              to="/portal"
+              href="/portal"
               className="bg-yellow-500 hover:bg-yellow-400 text-blue-900 px-5 py-2 rounded-full font-semibold text-sm transition-all transform hover:scale-105 shadow-md"
             >
               Student Portal
@@ -73,7 +76,7 @@ const Navbar: React.FC = () => {
             {navLinks.map((link) => (
               <Link
                 key={link.name}
-                to={link.path}
+                href={link.path}
                 onClick={() => setIsOpen(false)}
                 className={`block px-3 py-2 rounded-md text-base font-medium ${
                   isActive(link.path)
@@ -85,7 +88,7 @@ const Navbar: React.FC = () => {
               </Link>
             ))}
             <Link
-              to="/portal"
+              href="/portal"
               onClick={() => setIsOpen(false)}
               className="block w-full text-center mt-4 px-3 py-3 bg-yellow-500 text-blue-900 font-bold rounded-md hover:bg-yellow-400"
             >
